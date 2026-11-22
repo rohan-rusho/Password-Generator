@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator — Strong Random Passwords in One Click</title>
+  <meta name="description" content="Generate strong, random passwords in one click. Choose the length, pick uppercase, lowercase, digits and symbols, check the strength meter and copy — everything happens in your browser, nothing is sent anywhere." />
+  <meta name="keywords" content="password generator, strong password, random password, secure password, password strength" />
+  <meta name="author" content="Password Generator" />
+  <meta name="theme-color" content="#14100c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Password Generator — Strong Random Passwords in One Click" />
+  <meta property="og:description" content="Pick a length, pick your character sets, and get a strong random password — generated locally in your browser." />
+  <meta property="og:site_name" content="Password Generator" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Password Generator — Strong Random Passwords in One Click" />
+  <meta name="twitter:description" content="Strong random passwords, generated locally in your browser. Free, no sign-up." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Password Generator — home">
+        <span class="logo-mark" aria-hidden="true">🔐</span>
+        Password <em>Generator</em>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#tool">Generator</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="nav-cta" href="#tool">Make a password 🔑</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#tool">Generator</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container hero-narrow">
+        <span class="eyebrow">Free · No sign-up · 100% local</span>
+        <h1>Strong passwords,<br /><span class="grad">one click away.</span></h1>
+        <p class="hero-sub">Pick a length, pick your character sets, and get a <strong>random, unguessable password</strong> — generated with your browser's secure random source. Nothing is sent anywhere, nothing is stored.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">🔑 Generate a password</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="hero-note">Secure random · Works offline · Copy in one tap</p>
+      </div>
+    </section>
+
+    <!-- ============ Tool ============ -->
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The tool</span>
+          <h2>Build your password.</h2>
+          <p>Every change generates a fresh password instantly. The strength meter is based on real entropy, not guesswork.</p>
+        </div>
+
+        <div class="tool-card reveal">
+          <label class="field-label" for="password-output">Your password</label>
+          <div class="password-output">
+            <output class="password-field" id="password-output" aria-live="polite" aria-label="Generated password"></output>
+            <button class="btn btn-primary" id="copy-btn" type="button">📋 Copy</button>
+          </div>
+
+          <div class="strength-row" aria-live="polite">
+            <div class="strength-track"><div class="strength-fill" id="strength-fill"></div></div>
+            <span class="strength-label">Strength: <strong id="strength-label">—</strong></span>
+          </div>
+          <p class="strength-detail" id="strength-detail"></p>
+
+          <label class="field-label" for="length-range">Length — <span id="length-display">16</span> characters</label>
+          <div class="length-row">
+            <input type="range" id="length-range" min="4" max="64" step="1" value="16" aria-label="Password length" />
+            <span class="length-value" id="length-value" aria-hidden="true">16</span>
+          </div>
+
+          <span class="field-label" id="charset-label">Character sets</span>
+          <div class="toggle-grid" role="group" aria-labelledby="charset-label">
+            <label class="toggle-card on" id="card-upper">
+              <input type="checkbox" id="opt-upper" checked />
+              <span class="toggle-icon" aria-hidden="true">🔠</span>
+              <span class="toggle-text"><span class="toggle-name">Uppercase</span><br /><span class="toggle-sample">A B C … Z</span></span>
+            </label>
+            <label class="toggle-card on" id="card-lower">
+              <input type="checkbox" id="opt-lower" checked />
+              <span class="toggle-icon" aria-hidden="true">🔡</span>
+              <span class="toggle-text"><span class="toggle-name">Lowercase</span><br /><span class="toggle-sample">a b c … z</span></span>
+            </label>
+            <label class="toggle-card on" id="card-digits">
+              <input type="checkbox" id="opt-digits" checked />
+              <span class="toggle-icon" aria-hidden="true">🔢</span>
+              <span class="toggle-text"><span class="toggle-name">Digits</span><br /><span class="toggle-sample">0 1 2 … 9</span></span>
+            </label>
+            <label class="toggle-card on" id="card-symbols">
+              <input type="checkbox" id="opt-symbols" checked />
+              <span class="toggle-icon" aria-hidden="true">#️⃣</span>
+              <span class="toggle-text"><span class="toggle-name">Symbols</span><br /><span class="toggle-sample">! @ # $ % ^ &amp; *</span></span>
+            </label>
+          </div>
+
+          <div class="toggle-grid" style="margin-top: 12px;">
+            <label class="toggle-card" id="card-ambiguous">
+              <input type="checkbox" id="opt-no-ambiguous" />
+              <span class="toggle-icon" aria-hidden="true">👁️</span>
+              <span class="toggle-text"><span class="toggle-name">Exclude look-alikes</span><br /><span class="toggle-sample">No 0 O 1 l I</span></span>
+            </label>
+            <label class="toggle-card" id="card-memorable">
+              <input type="checkbox" id="opt-memorable" />
+              <span class="toggle-icon" aria-hidden="true">🧠</span>
+              <span class="toggle-text"><span class="toggle-name">Memorable mode</span><br /><span class="toggle-sample">Letters &amp; digits only</span></span>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" id="generate-btn" type="button">🎲 Generate new password</button>
+            <button class="btn btn-ghost" id="clear-history-btn" type="button">Clear history</button>
+          </div>
+
+          <div class="result-panel" id="history-panel">
+            <span class="field-label" style="margin-top:0;">Recent passwords (this session only)</span>
+            <p class="field-hint" id="history-empty">Nothing yet — generated passwords will appear here so you can grab one again.</p>
+            <ul class="history-list" id="history-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dead simple</span>
+          <h2>How it works.</h2>
+          <p>Three steps between you and a password nobody can guess.</p>
+        </div>
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Set the length</h3>
+            <p>Drag the slider. Longer is stronger — 16 characters or more is a good default for important accounts.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Pick the mix</h3>
+            <p>Uppercase, lowercase, digits and symbols all widen the search space. Keep at least two sets on for real strength.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Copy &amp; use it</h3>
+            <p>Hit Copy, paste it into your account, and save it in a password manager. The page never sends it anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="logo" href="#top" aria-label="Password Generator — back to top">
+            <span class="logo-mark" aria-hidden="true">🔐</span>
+            Password <em>Generator</em>
+          </a>
+          <p>Strong, random passwords generated locally in your browser. Free forever, no account, nothing stored on any server.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#tool">Generator</a>
+          <a href="#how">How it works</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Password Generator. Stay safe out there. 🔑</span>
+        <span>Generated locally · Never transmitted</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
