@@ -2,6 +2,8 @@
 
 A free, fast password generator that runs entirely in your browser. Pick a length, pick your character sets, and get a strong, random password in one click — nothing is sent anywhere and nothing is stored on any server.
 
+**Try it live:** https://rohan-rusho.github.io/Password-Generator/
+
 ## Features
 
 - **Length slider** — 4 to 64 characters, live-regenerates as you drag
